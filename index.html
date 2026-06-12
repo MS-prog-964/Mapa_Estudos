@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Estudos — Ciclo Semanal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">§</span>
+      <div class="brand-text">
+        <strong>Plano de Estudos</strong>
+        <span>Ciclo semanal — 1h30/dia</span>
+      </div>
+    </div>
+    <div class="streak" id="streak-counter">
+      <span class="streak-num" id="streak-num">0</span>
+      <span class="streak-label">aulas concluídas</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- Coluna esquerda: cronograma -->
+  <section class="schedule" aria-label="Cronograma semanal">
+    <div class="schedule-head">
+      <h1>Sua semana</h1>
+      <p>Uma matéria por dia. Toque no dia para abrir o roteiro de 1h30 e marcar o progresso.</p>
+    </div>
+
+    <div class="day-list" id="day-list"><!-- preenchido via JS --></div>
+  </section>
+
+  <!-- Coluna direita: detalhe do dia + assistente -->
+  <aside class="detail" aria-label="Detalhe do dia e assistente de estudos">
+
+    <div class="detail-card" id="detail-card">
+      <div class="detail-empty" id="detail-empty">
+        <span class="empty-mark">↖</span>
+        <p>Escolha um dia da semana para ver o roteiro de estudo, marcar os blocos concluídos e pedir ajuda ao assistente.</p>
+      </div>
+
+      <div class="detail-content" id="detail-content" hidden>
+        <div class="detail-header">
+          <span class="detail-tag" id="detail-tag">Segunda</span>
+          <h2 id="detail-title">Matéria</h2>
+          <p class="detail-sub" id="detail-sub">Bloco do edital</p>
+        </div>
+
+        <div class="routine-toolbar">
+          <span class="routine-toolbar-label">Roteiro do dia</span>
+          <button type="button" class="mark-all-btn" id="mark-all-btn">Marcar tudo</button>
+        </div>
+        <ol class="routine" id="routine-list"><!-- preenchido via JS --></ol>
+
+        <div class="topic-box">
+          <label for="topic-input">Tópico de hoje (opcional)</label>
+          <input type="text" id="topic-input" placeholder="ex: TÓPICO 05 – Ortografia">
+        </div>
+      </div>
+    </div>
+
+    <div class="assistant-card">
+      <div class="assistant-head">
+        <span class="assistant-mark">✦</span>
+        <div>
+          <strong>Assistente de Estudos</strong>
+          <span>Tira dúvidas, resume e gera questões com IA</span>
+        </div>
+      </div>
+
+      <div class="assistant-actions">
+        <button class="ai-btn" id="btn-explain" data-mode="explain">Explicar o tópico</button>
+        <button class="ai-btn" id="btn-summary" data-mode="summary">Gerar resumo</button>
+        <button class="ai-btn" id="btn-quiz" data-mode="quiz">Criar 5 questões</button>
+      </div>
+
+      <div class="assistant-output" id="assistant-output">
+        <p class="placeholder">As respostas da IA aparecem aqui. Selecione um dia, escreva o tópico (opcional) e escolha uma ação acima.</p>
+      </div>
+
+      <form class="ask-form" id="ask-form">
+        <input type="text" id="ask-input" placeholder="Pergunte algo sobre a matéria do dia..." autocomplete="off">
+        <button type="submit" id="ask-submit">Perguntar</button>
+      </form>
+    </div>
+
+  </aside>
+</main>
+
+<footer class="footer">
+  <p class="sync-note">📅 Sincronizado com seu Google Calendar — eventos diários recorrentes de 1h30 já criados para cada matéria.</p>
+  <p>Cronograma baseado no edital — Português, Direito Administrativo, Direito Constitucional, Administração Geral e Pública, Informática, Raciocínio Lógico e Matemática, Ética no Serviço Público e Arquivologia.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
